@@ -25,7 +25,8 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
 API_KEY  = os.environ.get('BP_API_KEY', '')
-BASE_URL = 'https://api-zapier.businesspilot.co.uk'
+# Current BP Open API (v1.1); moved from the historic api-zapier host on 23 Dec 2026. BP_BASE_URL overrides it for testing.
+BASE_URL = os.environ.get('BP_BASE_URL', 'https://open-api.businesspilot.co.uk')
 
 FETCH_FROM_DATE = datetime.utcnow().replace(year=datetime.utcnow().year - 5, hour=0, minute=0, second=0, microsecond=0)
 _today = datetime.utcnow()
